@@ -1,24 +1,33 @@
 const precos = {
-    pratoNormal: 25,
-    pratoEspecial: 35, 
-    marmitaP: 20,
-    marmitaG: 25,
-    marmitaMistaP: 23, 
-    marmitaMistaG: 28,
-    addBatata: 3,
-    marmitaEspecial: 35
+  pratoNormal: 25,
+  pratoEspecial: 35,
+  marmitaP: 20,
+  marmitaG: 25,
+  marmitaMistaP: 23,
+  marmitaMistaG: 28,
+  addBatata: 3,
+  marmitaEspecial: 35,
+};
 
+function calcularItem(preco, quantidade, quantidadeBatatas = 0) {
+  return preco * quantidade + quantidadeBatatas * precos.addBatata;
 }
 
-function calcularItem(preco, quantidade, quantidadeBatatas = 0){
-    
-    return preco * quantidade + (quantidadeBatatas * precos.addBatata);
+const pedido = [
+  { produto: "marmitaEspecial", quantidade: 1, batatas: 0 },
+  { produto: "marmitaMistaP", quantidade: 2, batatas: 0 },
+  { produto: "pratoNormal", quantidade: 1, batatas: 1 },
+];
+
+function calcularPedido(pedido) {
+  let total = 0;
+
+  for (const item of pedido) {
+    const preco = precos[item.produto];
+    total += calcularItem(preco, item.quantidade, item.batatas);
+  }
+  return total;
 }
 
-const itemEspecial = calcularItem(precos.marmitaEspecial, 1);
-const itemMistaP = calcularItem(precos.marmitaMistaP, 2);
-const itemPrato = calcularItem(precos.pratoNormal, 1, 1);
-
-const total = itemEspecial + itemP + itemPrato;
-
-console.log(total); 
+console.log(calcularPedido(pedido));
+console.log(calcularPedido(pedido));
