@@ -29,5 +29,19 @@ function calcularPedido(pedido) {
   return total;
 }
 
-console.log(calcularPedido(pedido));
-console.log(calcularPedido(pedido));
+function imprimirComanda(pedido) {
+  console.log("Espaço Oliveira");
+
+  for (const item of pedido) {
+    if (item.batatas > 0) {
+      console.log(
+        `${item.quantidade} x ${item.produto} + ${item.batatas} batata(s) `,
+      );
+    } else {
+      console.log(`${item.quantidade} x ${item.produto}`);
+    }
+  }
+  console.log(`Total: R$ ${calcularPedido(pedido)}`);
+}
+
+imprimirComanda(pedido);
