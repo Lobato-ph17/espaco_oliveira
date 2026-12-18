@@ -1,13 +1,14 @@
-export type Cents = number;
+
+export type Cents = number; 
 
 export type OrderExtra = {
     name: string;
-    price: Cents
+    price: Cents;
 };
 
 export type OrderItem = {
     productName: string;
     unitPrice: Cents;
     quantity: number;
-    extras: OrderExtra[]; 
+    extras: OrderExtra[];
 }
