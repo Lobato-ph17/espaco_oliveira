@@ -45,3 +45,14 @@ function imprimirComanda(pedido) {
 }
 
 imprimirComanda(pedido);
+
+
+const carnes = {
+  fileFrango: { nome: "Filé de frango", especial: false },
+  coxinha:    { nome: "Coxinha",        especial: false },
+  figado:     { nome: "Fígado",         especial: false },
+  picanha:    { nome: "Picanha",        especial: true },
+  peixe:      { nome: "Peixe",          especial: true },
+};
+
+const cardapioDoDia = ["fileFrango", "figado", "picanha"];
